@@ -213,6 +213,9 @@ static inline void sc_prepare(SC_ENTRY *e) { g_sc_ssn = e->ssn; }
 #define ISYSCALL10(e, a1,a2,a3,a4,a5,a6,a7,a8,a9,a10) \
     (sc_prepare(e), SCALL10(sc_stub, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10))
 
+#define ISYSCALL11(e, a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11) \
+    (sc_prepare(e), SCALL11(sc_stub, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11))
+
 /* ------------------------------------------------------------------ */
 #else  /* TEST mode or x86: direct calls to resolved function address */
 /* ------------------------------------------------------------------ */
@@ -243,6 +246,17 @@ typedef NTSTATUS (NTAPI *FN_SC_10)(
     _SC_CALL(e, a1,a2,a3,a4,a5,a6,a7,a8,a9,0)
 #define ISYSCALL10(e, a1,a2,a3,a4,a5,a6,a7,a8,a9,a10) \
     _SC_CALL(e, a1,a2,a3,a4,a5,a6,a7,a8,a9,a10)
+
+typedef NTSTATUS (NTAPI *FN_SC_11)(
+    ULONG_PTR, ULONG_PTR, ULONG_PTR, ULONG_PTR, ULONG_PTR,
+    ULONG_PTR, ULONG_PTR, ULONG_PTR, ULONG_PTR, ULONG_PTR,
+    ULONG_PTR);
+
+#define ISYSCALL11(e, a1,a2,a3,a4,a5,a6,a7,a8,a9,a10,a11) \
+    ((FN_SC_11)((e)->fn_addr))((ULONG_PTR)(a1),(ULONG_PTR)(a2), \
+        (ULONG_PTR)(a3),(ULONG_PTR)(a4),(ULONG_PTR)(a5),(ULONG_PTR)(a6), \
+        (ULONG_PTR)(a7),(ULONG_PTR)(a8),(ULONG_PTR)(a9),(ULONG_PTR)(a10), \
+        (ULONG_PTR)(a11))
 
 static inline void sc_prepare(SC_ENTRY *e) { (void)e; }
 

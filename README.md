@@ -133,7 +133,3 @@ cli4bofs.exe stasis_inject.x64.o i:1234 b:beacon.bin
 | `win_etw_threat_intel_allocvm_remote` | No | Shared section avoids remote allocation |
 | `win_etw_threat_intel_writevm_remote` | No | Local view write only |
 | `win_etw_threat_intel_queue_apc` | No | Thread context hijack, no APC |
-
-## License
-
-MIT

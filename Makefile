@@ -2,7 +2,7 @@
 #                      with thread context hijack.
 
 NAME    := stasis_inject
-COMMON  := src/common
+COMMON  := common
 
 CC_X64  := x86_64-w64-mingw32-gcc
 STRIP64 := x86_64-w64-mingw32-objcopy --strip-unneeded --remove-section=.rdata$$zzz
@@ -12,13 +12,13 @@ WARN    := -Wall -Wextra
 
 all: $(NAME).x64.o
 
-$(NAME).x64.o: src/entry.c
-	$(CC_X64) $(CFLAGS) $(WARN) -o $@ src/entry.c
+$(NAME).x64.o: entry.c
+	$(CC_X64) $(CFLAGS) $(WARN) -o $@ entry.c
 	$(STRIP64) $@
 
 # Standalone test exe -- links ntdll for Nt* API stubs via import lib.
-test: src/entry.c
-	$(CC_X64) -I$(COMMON) -g -O0 -DTEST -o $(NAME).exe src/entry.c $(COMMON)/beacon_stubs.c -lntdll
+test: entry.c
+	$(CC_X64) -I$(COMMON) -g -O0 -DTEST -o $(NAME).exe entry.c $(COMMON)/beacon_stubs.c -lntdll
 
 # Verify no CRT helper relocations and no sensitive strings.
 verify: $(NAME).x64.o
