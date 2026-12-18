@@ -1,0 +1,34 @@
+{
+  "name": "stasis-inject",
+  "version": "1.0.0",
+  "command_name": "stasis-inject",
+  "extension_author": "Kazuma Matsumoto",
+  "original_author": "Kazuma Matsumoto",
+  "repo_url": "https://github.com/y637F9QQ2x/stasis-inject",
+  "help": "Process freeze + shared-section injection via undocumented state-change objects (Win11+).",
+  "long_help": "Freezes the target process using NtCreateProcessStateChange/NtChangeProcessState (undocumented Win11+ APIs), writes shellcode into a pagefile-backed shared section with strict W^X (local RW, remote RX), hijacks a frozen thread's context to redirect RIP to the mapped shellcode, then thaws.\n\nArguments:\n  pid        int    Target process ID\n  shellcode  file   Shellcode binary to inject\n\nUsage:\n  stasis-inject 1234 /path/to/beacon.bin\n\nETW-TI footprint: 4 events (freeze, map-view-remote, set-context, thaw). Avoids per-thread suspend events, ALLOCVM_REMOTE, WRITEVM_REMOTE, and QueueApcThread entirely.\n\nRequires Windows 11+ (state-change APIs absent on Windows 10). x64 only.",
+  "entrypoint": "go",
+  "depends_on": "coff-loader",
+  "init": "",
+  "files": [
+    {
+      "os": "windows",
+      "arch": "amd64",
+      "path": "stasis_inject.x64.o"
+    }
+  ],
+  "arguments": [
+    {
+      "name": "pid",
+      "desc": "Target process ID",
+      "type": "int",
+      "optional": false
+    },
+    {
+      "name": "shellcode",
+      "desc": "Shellcode binary to inject",
+      "type": "file",
+      "optional": false
+    }
+  ]
+}
